@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Play Spot — Conectando Jovens ao Esporte</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#0d1f3c; --navy-mid:#152d55; --navy-light:#1e3f73;
+  --orange:#f26522; --orange-light:#ff8c42; --orange-glow:rgba(242,101,34,0.25);
+  --white:#ffffff; --text-muted:#8a9bb5;
+  --card-bg:rgba(255,255,255,0.04); --card-border:rgba(255,255,255,0.08);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background-color:var(--navy);color:var(--white);overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 4rem;background:rgba(13,31,60,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--card-border);transition:padding 0.3s,background 0.3s;}
+.nav-logo{display:flex;align-items:center;gap:0.75rem;text-decoration:none;}
+.nav-logo img{height:38px;object-fit:contain;filter:brightness(0) invert(1);}
+.nav-logo span{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:0.12em;color:var(--white);}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none;}
+.nav-links a{text-decoration:none;color:var(--text-muted);font-size:0.9rem;font-weight:500;transition:color 0.3s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--orange);transform:scaleX(0);transition:transform 0.3s;}
+.nav-links a:hover{color:var(--white);}
+.nav-links a:hover::after{transform:scaleX(1);}
+.nav-cta{background:var(--orange)!important;color:var(--white)!important;padding:0.5rem 1.3rem;border-radius:50px;font-weight:600!important;box-shadow:0 0 20px var(--orange-glow);}
+.nav-cta::after{display:none!important;}
+.nav-cta:hover{background:var(--orange-light)!important;transform:translateY(-2px);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:0.4rem;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;transition:all 0.3s;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:6rem 2rem 4rem;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 120%,rgba(242,101,34,0.15) 0%,transparent 70%),radial-gradient(ellipse 60% 50% at 80% 20%,rgba(30,63,115,0.5) 0%,transparent 60%),linear-gradient(180deg,var(--navy) 0%,#091729 100%);}
+.hero-orbs{position:absolute;inset:0;pointer-events:none;}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);animation:orbFloat 8s ease-in-out infinite;}
+.orb-1{width:400px;height:400px;background:rgba(242,101,34,0.12);top:-100px;right:-100px;}
+.orb-2{width:300px;height:300px;background:rgba(30,63,115,0.3);bottom:50px;left:-80px;animation-delay:-3s;}
+.orb-3{width:200px;height:200px;background:rgba(242,101,34,0.08);top:40%;left:30%;animation-delay:-5s;}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(30px,-20px) scale(1.05);}66%{transform:translate(-20px,15px) scale(0.95);}}
+.hero-content{position:relative;z-index:1;max-width:900px;text-align:center;display:flex;flex-direction:column;align-items:center;}
+.hero-logo{width:160px;object-fit:contain;margin:0 auto 1.8rem;filter:brightness(0) invert(1);animation:logoEntrance 1s cubic-bezier(0.22,1,0.36,1) both;}
+@keyframes logoEntrance{from{opacity:0;transform:translateY(-30px) scale(0.8);}to{opacity:1;transform:translateY(0) scale(1);}}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(242,101,34,0.15);border:1px solid rgba(242,101,34,0.3);padding:0.4rem 1.2rem;border-radius:50px;font-size:0.8rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--orange-light);margin:0 auto 1.5rem;animation:fadeUp 0.8s 0.3s both;}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(1.3);}}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,10vw,8rem);line-height:0.95;letter-spacing:0.05em;margin-bottom:0.5rem;animation:fadeUp 0.8s 0.5s both;}
+.hero-title span{color:var(--orange);position:relative;display:inline-block;}
+.hero-title span::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--orange),transparent);border-radius:2px;}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.3rem);color:var(--text-muted);font-weight:300;max-width:580px;margin:1.5rem auto 2rem;line-height:1.7;animation:fadeUp 0.8s 0.7s both;}
+.hero-slogan{font-size:1rem;color:var(--orange-light);font-style:italic;font-weight:500;margin-bottom:2.5rem;animation:fadeUp 0.8s 0.85s both;}
+.hero-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.8s 1s both;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:0.6rem;padding:0.9rem 2.2rem;border-radius:50px;font-size:0.95rem;font-weight:600;text-decoration:none;border:none;font-family:'Outfit',sans-serif;cursor:pointer;transition:all 0.35s cubic-bezier(0.22,1,0.36,1);letter-spacing:0.03em;position:relative;overflow:hidden;}
+.btn::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,0.15);transform:translateX(-100%);transition:transform 0.4s;}
+.btn:hover::before{transform:translateX(0);}
+.btn-primary{background:linear-gradient(135deg,var(--orange),var(--orange-light));color:var(--white);box-shadow:0 4px 25px var(--orange-glow);}
+.btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 10px 40px rgba(242,101,34,0.4);}
+.btn-secondary{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,0.25);}
+.btn-secondary:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-3px);}
+
+/* STATS BAR */
+.stats-bar{position:relative;z-index:1;background:var(--navy-mid);border-top:1px solid var(--card-border);border-bottom:1px solid var(--card-border);padding:2.5rem 4rem;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;}
+.stat-item{text-align:center;padding:1rem;border-right:1px solid var(--card-border);}
+.stat-item:last-child{border-right:none;}
+.stat-number-wrap{display:flex;align-items:baseline;justify-content:center;gap:0.05em;line-height:1;}
+.stat-number{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--orange);letter-spacing:0.05em;line-height:1;}
+.stat-suffix{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--orange);line-height:1;}
+.stat-label{font-size:0.85rem;color:var(--text-muted);font-weight:500;margin-top:0.4rem;}
+
+/* SECTIONS */
+section{position:relative;z-index:1;padding:6rem 4rem;max-width:1200px;margin:0 auto;}
+.section-tag{display:inline-block;font-size:0.75rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--orange);margin-bottom:1rem;padding:0.3rem 1rem;border-left:3px solid var(--orange);}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4rem);letter-spacing:0.05em;line-height:1;margin-bottom:1.5rem;}
+.section-title em{color:var(--orange);font-style:normal;}
+.section-lead{font-size:1.1rem;color:var(--text-muted);max-width:600px;line-height:1.8;font-weight:300;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:4rem;}
+.about-text p{color:#b0bfd4;line-height:1.9;margin-bottom:1.2rem;font-weight:300;font-size:1.05rem;}
+
+/* MVP */
+.mvp-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:20px;padding:2rem;position:relative;overflow:hidden;}
+.mvp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange),var(--navy-light),var(--orange));background-size:200%;animation:shimmer 3s linear infinite;}
+@keyframes shimmer{from{background-position:200% 0;}to{background-position:-200% 0;}}
+.mvp-label{font-size:0.75rem;color:var(--text-muted);text-align:center;margin-bottom:1rem;letter-spacing:0.1em;text-transform:uppercase;}
+.mvp-screens{display:flex;gap:1rem;justify-content:center;}
+.mvp-phone{width:140px;background:linear-gradient(180deg,#1a3a6e,#0d1f3c);border-radius:20px;border:2px solid rgba(255,255,255,0.12);padding:0.8rem;transition:transform 0.3s;}
+.mvp-phone:hover{transform:translateY(-10px);}
+.mvp-screen{background:#f5f7fa;border-radius:12px;padding:0.6rem;min-height:240px;display:flex;flex-direction:column;gap:0.35rem;overflow:hidden;}
+.login-center{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:0.5rem;}
+.login-logo{width:54px;height:42px;object-fit:contain;}
+.login-brand{font-size:0.5rem;font-weight:800;color:#0d1f3c;letter-spacing:0.12em;}
+.mvp-bar{background:#1a55a3;border-radius:8px;padding:0.5rem 0.6rem;font-size:0.55rem;font-weight:700;color:white;letter-spacing:0.04em;}
+.mvp-bar-label{color:rgba(255,255,255,0.75);font-size:0.4rem;margin-top:0.1rem;}
+.mvp-photo{background:linear-gradient(135deg,#cce0ff,#a0c4f8);border-radius:8px;height:72px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+.mvp-infra-box{background:#e8f0fe;border-radius:6px;padding:0.4rem 0.5rem;}
+.mvp-infra-title{font-size:0.42rem;font-weight:800;color:#1a3a6e;margin-bottom:0.25rem;}
+.mvp-infra-item{font-size:0.38rem;color:#333;line-height:1.7;}
+.mvp-btn-orange{background:#f26522;border-radius:8px;padding:0.45rem;font-size:0.52rem;font-weight:800;color:white;text-align:center;margin-top:auto;letter-spacing:0.04em;}
+.mvp-link{font-size:0.35rem;color:#888;text-align:center;}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.feature-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;padding:2rem;transition:all 0.4s cubic-bezier(0.22,1,0.36,1);position:relative;overflow:hidden;}
+.feature-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange),transparent);transform:scaleX(0);transform-origin:left;transition:transform 0.4s;}
+.feature-card:hover{background:rgba(242,101,34,0.06);border-color:rgba(242,101,34,0.3);transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,0.3);}
+.feature-card:hover::after{transform:scaleX(1);}
+.feature-icon{width:52px;height:52px;border-radius:14px;background:rgba(242,101,34,0.12);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.2rem;transition:all 0.3s;}
+.feature-card:hover .feature-icon{background:rgba(242,101,34,0.2);transform:scale(1.1) rotate(5deg);}
+.feature-card h3{font-size:1.1rem;font-weight:700;margin-bottom:0.6rem;}
+.feature-card p{font-size:0.9rem;color:var(--text-muted);line-height:1.7;font-weight:300;}
+
+/* ODS */
+.ods-wrapper{background:var(--navy-mid);border-top:1px solid var(--card-border);border-bottom:1px solid var(--card-border);padding:5rem 0;}
+.ods-inner{max-width:1200px;margin:0 auto;padding:0 4rem;}
+.ods-cards{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem;}
+.ods-card{display:flex;gap:1.5rem;align-items:flex-start;background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;padding:2rem;transition:all 0.3s;}
+.ods-card:hover{border-color:var(--orange);transform:translateX(6px);box-shadow:-4px 0 0 var(--orange),0 10px 30px rgba(0,0,0,0.2);}
+.ods-badge{flex-shrink:0;width:72px;height:72px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:2rem;line-height:1;color:white;}
+.ods-3{background:#3f7e44;}.ods-9{background:#fd6925;}
+.ods-badge small{font-family:'Outfit',sans-serif;font-size:0.35rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;line-height:1.2;text-align:center;margin-top:2px;}
+.ods-card h3{font-size:1rem;font-weight:700;margin-bottom:0.5rem;}
+.ods-card p{font-size:0.88rem;color:var(--text-muted);line-height:1.7;font-weight:300;}
+
+/* TEAM */
+.team-grid{display:flex;flex-wrap:wrap;gap:1rem;margin-top:3rem;justify-content:center;}
+.team-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;padding:1.2rem 1.8rem;display:flex;align-items:center;gap:0.8rem;transition:all 0.3s;font-size:0.9rem;font-weight:500;}
+.team-card:hover{background:rgba(242,101,34,0.08);border-color:rgba(242,101,34,0.4);transform:translateY(-4px);}
+.team-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--navy-light),var(--orange));display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:700;flex-shrink:0;}
+.team-special{border-color:rgba(242,101,34,0.4);background:rgba(242,101,34,0.06);}
+.team-special .team-avatar{background:var(--orange);}
+
+/* CTA */
+.cta-strip{background:linear-gradient(135deg,var(--orange) 0%,#d4511a 100%);padding:5rem 4rem;text-align:center;position:relative;overflow:hidden;}
+.cta-strip::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 30px,rgba(255,255,255,0.03) 30px,rgba(255,255,255,0.03) 60px);}
+.cta-strip h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4rem);letter-spacing:0.05em;margin-bottom:1rem;position:relative;}
+.cta-strip p{font-size:1.1rem;opacity:0.85;margin-bottom:2.5rem;font-weight:300;position:relative;}
+.btn-white{background:white;color:var(--orange)!important;font-weight:700!important;box-shadow:0 4px 30px rgba(0,0,0,0.2);}
+.btn-white:hover{transform:translateY(-4px) scale(1.03)!important;}
+
+/* FOOTER */
+footer{background:#070f1e;padding:2rem 4rem;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--card-border);position:relative;z-index:1;flex-wrap:wrap;gap:1rem;}
+footer p{color:var(--text-muted);font-size:0.85rem;}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--orange);letter-spacing:0.1em;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(30px);transition:all 0.8s cubic-bezier(0.22,1,0.36,1);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:0.1s;}.reveal-delay-2{transition-delay:0.2s;}.reveal-delay-3{transition-delay:0.3s;}.reveal-delay-4{transition-delay:0.4s;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0.8rem 1.5rem;}
+  .nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(13,31,60,0.98);padding:1.5rem;gap:1.2rem;border-bottom:1px solid var(--card-border);}
+  .nav-links.open{display:flex;}
+  .hamburger{display:flex;}
+  .stats-bar{grid-template-columns:repeat(2,1fr);padding:2rem 1.5rem;}
+  .stat-item:nth-child(2){border-right:none;}
+  .stat-item:nth-child(3){border-right:1px solid var(--card-border);}
+  section{padding:4rem 1.5rem;}
+  .about-grid{grid-template-columns:1fr;gap:2rem;}
+  .features-grid{grid-template-columns:1fr 1fr;}
+  .ods-inner{padding:0 1.5rem;}
+  .ods-cards{grid-template-columns:1fr;}
+  .cta-strip{padding:3rem 1.5rem;}
+  footer{padding:1.5rem;flex-direction:column;text-align:center;}
+}
+@media(max-width:600px){
+  .hero-title{font-size:clamp(3.5rem,15vw,6rem);}
+  .stats-bar{grid-template-columns:1fr 1fr;padding:1.5rem 1rem;gap:0;}
+  .stat-item{border-right:none;border-bottom:1px solid var(--card-border);padding:0.8rem;}
+  .stat-item:last-child{border-bottom:none;}
+  .features-grid{grid-template-columns:1fr;}
+  .mvp-screens{gap:0.5rem;}
+  .mvp-phone{width:100px;}
+  .mvp-screen{min-height:190px;}
+  .login-logo{width:38px;height:30px;}
+}
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a class="nav-logo" href="#">
+    <img src="logo.png" alt="Play Spot Logo">
+    <span>PLAY SPOT</span>
+  </a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#sobre" onclick="closeMenu()">O Projeto</a></li>
+    <li><a href="#funcionalidades" onclick="closeMenu()">Funcionalidades</a></li>
+    <li><a href="#ods" onclick="closeMenu()">ODS</a></li>
+    <li><a href="#equipe" onclick="closeMenu()">Equipe</a></li>
+    <li><a href="tecnico.html" class="nav-cta">Ficha Técnica →</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="hero-content">
+    <img class="hero-logo" src="logo.png" alt="Play Spot">
+    <div class="hero-badge">RiaTec X · FUNEC Riacho · 2026</div>
+    <h1 class="hero-title">PLAY<br><span>SPOT</span></h1>
+    <p class="hero-sub">Um aplicativo que conecta jovens a espaços públicos esportivos, promovendo saúde, integração social e o bom uso da infraestrutura da cidade.</p>
+    <p class="hero-slogan">"Conectar pessoas ao esporte é transformar espaços em oportunidades"</p>
+    <div class="hero-buttons">
+      <a href="#sobre" class="btn btn-primary">Conheça o Projeto ↓</a>
+      <a href="tecnico.html" class="btn btn-secondary">Ficha Técnica →</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="stat-number-wrap"><span class="stat-number counter" data-target="93">0</span><span class="stat-suffix">%</span></div>
+    <p class="stat-label">Aprovariam o app</p>
+  </div>
+  <div class="stat-item reveal reveal-delay-1">
+    <div class="stat-number-wrap"><span class="stat-number counter" data-target="87">0</span><span class="stat-suffix">%</span></div>
+    <p class="stat-label">Veem quadras mal cuidadas</p>
+  </div>
+  <div class="stat-item reveal reveal-delay-2">
+    <div class="stat-number-wrap"><span class="stat-number counter" data-target="87">0</span></div>
+    <p class="stat-label">Moradores entrevistados</p>
+  </div>
+  <div class="stat-item reveal reveal-delay-3">
+    <div class="stat-number-wrap"><span class="stat-number counter" data-target="8">0</span></div>
+    <p class="stat-label">Integrantes no grupo</p>
+  </div>
+</div>
+
+<section id="sobre">
+  <div class="section-tag">O Problema</div>
+  <h2 class="section-title reveal">POR QUE O<br><em>PLAY SPOT</em> EXISTE</h2>
+  <p class="section-lead reveal reveal-delay-1">O Brasil é o país mais sedentário da América Latina. 84% dos jovens são fisicamente inativos — enquanto espaços públicos esportivos ficam vazios por falta de informação.</p>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>Na era digital, smartphones e redes sociais disputam o tempo que poderia ser gasto em quadras, pistas de skate e velódromos. O problema não é falta de espaço — é falta de informação e conexão.</p>
+      <p>Pesquisa com 87 moradores de Contagem revelou que <strong style="color:var(--orange)">73,3%</strong> não conhecem locais com infraestrutura adequada para múltiplos esportes, e <strong style="color:var(--orange)">87,2%</strong> conhecem espaços esportivos públicos mal conservados.</p>
+      <p>O Play Spot nasce para ser a ponte entre o jovem e o espaço. Desenvolvido por estudantes do Curso Técnico em TI da <strong style="color:var(--white)">FUNEC – Unidade Riacho</strong>, em Contagem (MG).</p>
+      <a href="tecnico.html" class="btn btn-primary" style="margin-top:1rem;display:inline-flex">Ver dados completos →</a>
+    </div>
+    <div class="about-visual reveal reveal-delay-2">
+      <div class="mvp-card">
+        <p class="mvp-label">Protótipo MVP</p>
+        <div class="mvp-screens">
+          <div class="mvp-phone">
+            <div class="mvp-screen">
+              <div class="login-center">
+                <img class="login-logo" src="logo.png" alt="logo">
+                <div class="login-brand">PLAY SPOT</div>
+              </div>
+              <div class="mvp-btn-orange">Entrar</div>
+              <div class="mvp-link">criar uma conta</div>
+            </div>
+          </div>
+          <div class="mvp-phone">
+            <div class="mvp-screen">
+              <div class="mvp-bar">XXXX<div class="mvp-bar-label">Bairro: XXXX</div></div>
+              <div class="mvp-bar">XXXX<div class="mvp-bar-label">Bairro: XXXX</div></div>
+              <div class="mvp-bar">XXXX<div class="mvp-bar-label">Bairro: XXXX</div></div>
+              <div class="mvp-bar">XXXX<div class="mvp-bar-label">Bairro: XXXX</div></div>
+            </div>
+          </div>
+          <div class="mvp-phone">
+            <div class="mvp-screen">
+              <div class="mvp-photo">🏀🛹</div>
+              <div class="mvp-infra-box">
+                <div class="mvp-infra-title">Estrutura:</div>
+                <div class="mvp-infra-item">• Skate</div>
+                <div class="mvp-infra-item">• Basquete</div>
+                <div class="mvp-infra-item">• Velódromo</div>
+              </div>
+              <div class="mvp-btn-orange">Quero Jogar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="funcionalidades" style="padding-top:0">
+  <div class="section-tag">Funcionalidades</div>
+  <h2 class="section-title reveal">O QUE O APP<br><em>FAZ POR VOCÊ</em></h2>
+  <div class="features-grid">
+    <div class="feature-card reveal"><div class="feature-icon">🗺️</div><h3>Mapa de Espaços Públicos</h3><p>Visualize quadras, pistas de skate e outros espaços esportivos públicos próximos à sua localização em Contagem e RMBH.</p></div>
+    <div class="feature-card reveal reveal-delay-1"><div class="feature-icon">🏟️</div><h3>Ficha de Infraestrutura</h3><p>Saiba antes de sair de casa o que cada local oferece: quadra poliesportiva, cesta de basquete, rede de vôlei, velódromo e mais.</p></div>
+    <div class="feature-card reveal reveal-delay-2"><div class="feature-icon">🤝</div><h3>Função "Quero Jogar"</h3><p>Sinalize que você estará em um local e qual esporte vai praticar. Encontre parceiros de jogo em tempo real.</p></div>
+    <div class="feature-card reveal reveal-delay-1"><div class="feature-icon">📍</div><h3>Foco em Contagem</h3><p>Projeto pensado para as regionais de Contagem, com expansão futura para toda a Região Metropolitana de BH.</p></div>
+    <div class="feature-card reveal reveal-delay-2"><div class="feature-icon">⭐</div><h3>Avaliações Colaborativas</h3><p>Em breve: usuários poderão registrar fotos e comentários sobre cada espaço, mantendo as informações sempre atualizadas.</p></div>
+    <div class="feature-card reveal reveal-delay-3"><div class="feature-icon">📱</div><h3>100% Mobile</h3><p>Aplicativo nativo para smartphones. Disponível em breve no Google Play e App Store.</p></div>
+  </div>
+</section>
+
+<div class="ods-wrapper" id="ods">
+  <div class="ods-inner">
+    <div class="section-tag">Impacto Social</div>
+    <h2 class="section-title reveal">ALINHAMENTO<br>COM AS <em>ODS DA ONU</em></h2>
+    <p class="section-lead reveal reveal-delay-1">O Play Spot está alinhado com dois dos 17 Objetivos de Desenvolvimento Sustentável da ONU.</p>
+    <div class="ods-cards">
+      <div class="ods-card reveal reveal-delay-1">
+        <div class="ods-badge ods-3">3<small>SAÚDE E<br>BEM-ESTAR</small></div>
+        <div><h3>ODS 3 — Saúde e Bem-Estar</h3><p>Ao incentivar a prática regular de atividades físicas entre os jovens, o Play Spot combate o sedentarismo e promove estilos de vida mais saudáveis, contribuindo para a redução de doenças cardiovasculares, obesidade e problemas de saúde mental.</p></div>
+      </div>
+      <div class="ods-card reveal reveal-delay-2">
+        <div class="ods-badge ods-9">9<small>INDÚSTRIA<br>E INOVAÇÃO</small></div>
+        <div><h3>ODS 9 — Indústria, Inovação e Infraestrutura</h3><p>Utilizando tecnologia para mapear e valorizar a infraestrutura esportiva pública já existente, incentivando o uso inovador de recursos públicos com uma solução digital de alto impacto.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="equipe">
+  <div class="section-tag">Quem Faz</div>
+  <h2 class="section-title reveal">NOSSA <em>EQUIPE</em></h2>
+  <p class="section-lead reveal reveal-delay-1">Estudantes do Curso Técnico em TI da FUNEC – Unidade Riacho, Contagem (MG).</p>
+  <div class="team-grid">
+    <div class="team-card reveal team-special"><div class="team-avatar">LP</div><div><div style="font-weight:700">Leonardo Pacheco</div><div style="font-size:0.75rem;color:var(--orange)">Professor Orientador</div></div></div>
+    <div class="team-card reveal reveal-delay-1"><div class="team-avatar">MF</div>Miguel Felipe</div>
+    <div class="team-card reveal reveal-delay-1"><div class="team-avatar">Br</div>Bruno</div>
+    <div class="team-card reveal reveal-delay-2"><div class="team-avatar">Pi</div>Pietro</div>
+    <div class="team-card reveal reveal-delay-2"><div class="team-avatar">Ab</div>Abner</div>
+    <div class="team-card reveal reveal-delay-3"><div class="team-avatar">JP</div>João Pedro</div>
+    <div class="team-card reveal reveal-delay-3"><div class="team-avatar">Em</div>Emanuela</div>
+    <div class="team-card reveal reveal-delay-4"><div class="team-avatar">Vi</div>Victor</div>
+  </div>
+  <div class="reveal" style="margin-top:3rem;text-align:center;background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;padding:2rem;max-width:500px;margin-left:auto;margin-right:auto;">
+    <div style="font-size:0.75rem;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem">Instituição</div>
+    <div style="font-size:1.2rem;font-weight:700">FUNEC – Fundação de Ensino de Contagem</div>
+    <div style="font-size:0.9rem;color:var(--text-muted);margin-top:0.3rem">Unidade Riacho · Curso Técnico em TI</div>
+    <div style="margin-top:0.8rem;font-size:0.85rem;color:var(--orange)">RiaTec X · 2026</div>
+  </div>
+</section>
+
+<div class="cta-strip">
+  <h2>QUER VER OS DADOS COMPLETOS?</h2>
+  <p>Acesse a ficha técnica com pesquisas, análise SWOT, concorrentes, custos e muito mais.</p>
+  <a href="tecnico.html" class="btn btn-white btn-primary">Acessar Ficha Técnica →</a>
+</div>
+
+<footer>
+  <span class="footer-logo">PLAY SPOT</span>
+  <p>FUNEC Riacho · Curso Técnico em TI · Contagem, MG · RiaTec X 2026</p>
+  <p style="color:var(--orange)">Conectando jovens ao esporte</p>
+</footer>
+
+<script>
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('open');}
+function closeMenu(){document.getElementById('navLinks').classList.remove('open');}
+
+const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+function animateCounter(el){
+  const target=parseInt(el.dataset.target);let current=0;
+  const t=setInterval(()=>{current+=target/125;if(current>=target){current=target;clearInterval(t);}el.textContent=Math.floor(current);},16);
+}
+const co=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){animateCounter(x.target);co.unobserve(x.target);}}),{threshold:0.5});
+document.querySelectorAll('.counter').forEach(el=>co.observe(el));
+
+const nav=document.getElementById('mainNav');
+window.addEventListener('scroll',()=>{
+  if(window.scrollY>50){nav.style.padding='0.6rem 4rem';nav.style.background='rgba(13,31,60,0.98)';}
+  else{nav.style.padding='1rem 4rem';nav.style.background='rgba(13,31,60,0.92)';}
+});
+</script>
+</body>
+</html>
